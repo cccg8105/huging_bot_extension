@@ -27,14 +27,11 @@
 
 ---
 
-## Milestone v0.2.0
+## Milestone v0.3.0
 
-> **Version objetivo:** `v0.2.0` (SemVer `MINOR` respecto a `v0.1.0`).
+> **Version objetivo:** `v0.3.0` (SemVer `MINOR` respecto a `v0.2.0`).
 > Los detalles completos de cada requerimiento residen en `docs/backlog/items/REQ-DESK-*.md` (`--per-file`).
 
 | ID | Titulo | Impacto | Prioridad | Archivo |
 | :--- | :--- | :--- | :--- | :--- |
-| `REQ-DESK-AUTOMATION-001` | Editor de Flujos de Automatizacion y Element Picker | `MINOR` | `P1` | [REQ-DESK-AUTOMATION-001.md](./items/REQ-DESK-AUTOMATION-001.md) |
-| `REQ-DESK-AUTOMATION-002` | Motor de Ejecucion DOM y Prueba en Vivo | `MINOR` | `P1` | [REQ-DESK-AUTOMATION-002.md](./items/REQ-DESK-AUTOMATION-002.md) |
-| `REQ-DESK-AUTOMATION-003` | Corregir permiso tabs y deteccion de pestana activa en SidePanel | `PATCH` | `P1` | [REQ-DESK-AUTOMATION-003.md](./items/REQ-DESK-AUTOMATION-003.md) |
-| `REQ-DESK-CORE-001` | Migrar harness Antigravity de .gemini a .agents | `PATCH` | `P2` | [REQ-DESK-CORE-001.md](./items/REQ-DESK-CORE-001.md) |
+| `REQ-DESK-RUNNER-001` | Runner CLI para ejecucion desatendida sync/async con webhooks | `MINOR` | `P1` | [REQ-DESK-RUNNER-001.md](./items/REQ-DESK-RUNNER-001.md) |

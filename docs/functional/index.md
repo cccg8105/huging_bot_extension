@@ -27,6 +27,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `UC-AUTOMATION-001` | Gestionar Definiciones de Flujos y Captura de Selectores | `automation` | `Operador Local` | Si | Activo | [UC-AUTOMATION-001-manage-workflows.md](./use-cases/UC-AUTOMATION-001-manage-workflows.md) |
 | `UC-AUTOMATION-002` | Ejecutar Flujo de Automatizacion DOM con Resolucion de Parametros | `automation` | `Operador Local / Runner CLI` | Si | Activo | [UC-AUTOMATION-002-execute-workflow.md](./use-cases/UC-AUTOMATION-002-execute-workflow.md) |
+| `UC-RUNNER-001` | Ejecutar Flujos por Comando CLI en Modo Sincrono o Asincrono | `runner` | `Orquestador Externo / Operador CLI` | Si | Activo | [UC-RUNNER-001-cli-execution.md](./use-cases/UC-RUNNER-001-cli-execution.md) |
 <!-- SYNC:USE_CASES_CATALOG:END -->
 
 ---
