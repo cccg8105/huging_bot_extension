@@ -12,12 +12,23 @@
 
 #### Fronteras y Artefactos:
 - **Artefactos a Modificar / Crear:**
-  - `src/modules/automation/automation.facade.ts` [NEW]
+  - `package.json` [NEW]
+  - `wxt.config.ts` [NEW]
+  - `tsconfig.json` [NEW]
+  - `vitest.config.ts` [NEW]
   - `src/modules/automation/workflow.types.ts` [NEW]
+  - `src/modules/automation/workflow.validation.ts` [NEW]
   - `src/modules/automation/workflow.repository.ts` [NEW]
   - `src/modules/automation/selector-builder.ts` [NEW]
-  - `src/entrypoints/sidepanel/App.tsx` [NEW]
+  - `src/modules/automation/automation.facade.ts` [NEW]
+  - `src/entrypoints/background.ts` [NEW]
   - `src/entrypoints/content.ts` [NEW]
+  - `src/entrypoints/sidepanel/index.html` [NEW]
+  - `src/entrypoints/sidepanel/styles.css` [NEW]
+  - `src/entrypoints/sidepanel/useWorkflowEditor.ts` [NEW]
+  - `src/entrypoints/sidepanel/App.tsx` [NEW]
+  - `src/entrypoints/sidepanel/main.tsx` [NEW]
+  - `tests/selector-builder.spec.ts` [NEW]
   - `tests/automation-workflows.spec.ts` [NEW]
 - **Restricciones:**
   - Respetar fronteras del monolito modular (`UF-AUTOMATION-001` delega en `AutomationFacade`, sin acceso directo a `chrome.storage` desde `sidepanel`), usar Shadow DOM para el Element Picker y consumir semantic design tokens.
