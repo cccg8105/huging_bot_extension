@@ -22,12 +22,13 @@ window_geometry:
 - **Modulo:** `automation`
 - **Actor Principal:** `Operador Local`
 - **Ventana / Vista Destino:** `SidePanel` (`src/entrypoints/sidepanel/`, `min_width_px: 360`, `min_height_px: 540`, `resizable: true`)
-- **Disparador de Entrada:** Boton `Probar flujo` o atajo `Ctrl+Enter / Cmd+Enter` en el editor de un proceso.
+- **Disparador de Entrada:** Boton `Ejecutar` en la Vista Lista (`Mis procesos`) o boton `Probar flujo` (`Ctrl+Enter / Cmd+Enter`) en la Vista Editor.
 - **Atajo Multiplataforma:** `Ctrl+Enter / Cmd+Enter` para iniciar prueba; `Escape` para detener ejecucion en curso.
 - **Caso de Uso Delegado:** `UC-AUTOMATION-002`
 - **Precondiciones de Interfaz:**
   - El flujo tiene al menos 1 paso valido.
-  - Si existen pasos con `valueMode == 'param'` sin `defaultValue`, el usuario ingresa valores temporales de prueba en el panel previo.
+  - Si existen pasos con `valueMode == 'param'`, se muestra un panel previo para ingresar valores (precargando `defaultValue` cuando exista).
+  - Si la URL de la pestana activa no coincide con `startUrl`, se ofrece navegar a `startUrl` o ejecutar en la pestana actual.
 
 ---
 
@@ -98,6 +99,7 @@ inv NoMainThreadBlock:
 
 | Version | Fecha | Requerimiento | Resumen del Cambio |
 | :--- | :--- | :--- | :--- |
+| `v0.2.0` | 2027-01-01 | `REQ-DESK-AUTOMATION-002` | Inclusion de panel previo de parametros (`defaultValue`), verificacion de `startUrl` y disparo desde Vista Lista. |
 | `v0.2.0` | 2027-01-01 | `REQ-DESK-AUTOMATION-002` | Especificacion de prueba en vivo desde el SidePanel. |
 
 > *Nota: Esta tabla mantiene una ventana deslizante de los ultimos 3 cambios. Para el historial completo, consultar [`docs/backlog/changelog.md`](../../backlog/changelog.md).*

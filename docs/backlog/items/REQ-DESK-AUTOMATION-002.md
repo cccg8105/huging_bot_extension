@@ -12,16 +12,25 @@
 
 #### Fronteras y Artefactos:
 - **Artefactos a Modificar / Crear:**
+  - `src/modules/automation/workflow.types.ts` [MODIFY]
   - `src/modules/automation/workflow.engine.ts` [NEW]
   - `src/modules/automation/dom-executor.ts` [NEW]
-  - `src/entrypoints/background.ts` [NEW]
+  - `src/modules/automation/tab-transport.ts` [NEW]
+  - `src/modules/automation/automation.facade.ts` [MODIFY]
+  - `src/entrypoints/content.ts` [MODIFY]
+  - `src/entrypoints/sidepanel/useWorkflowEditor.ts` [MODIFY]
+  - `src/entrypoints/sidepanel/App.tsx` [MODIFY]
+  - `src/entrypoints/sidepanel/styles.css` [MODIFY]
+  - `src/entrypoints/automation/index.html` [NEW]
   - `src/entrypoints/automation/main.ts` [NEW]
   - `tests/automation-engine.spec.ts` [NEW]
 - **Restricciones:**
   - Respetar fronteras del monolito modular (`UF-AUTOMATION-002` y `automation.html` consumen `AutomationFacade`), desconectar `MutationObserver` al cancelar o expirar `timeoutMs`.
 
 #### Criterios de Aceptación:
+- [ ] Vista Lista `Mis procesos` en el SidePanel con acciones directas (`Ejecutar`, `Editar`, `Exportar JSON`, `Eliminar`) y vista separada de Editor con boton `Volver`.
+- [ ] Panel previo de parametros (`paramKey` precargando `defaultValue`) y confirmacion de navegacion a `startUrl` vs pestana actual antes de iniciar.
 - [ ] El motor resuelve `paramKey` (con error tipado si falta en `runner-cli` o fallback a `defaultValue` en `dry-run`).
 - [ ] Espera reactiva con `MutationObserver` hasta `timeoutMs` y despacho de eventos SPA (`focus`, `input`, `change`, `blur`) en `fill`/`select`.
-- [ ] El boton "Probar flujo" del SidePanel muestra progreso en tiempo real por paso y permite cancelar.
+- [ ] Progreso en tiempo real por paso en el SidePanel con boton `Detener`.
 - [ ] Pruebas unitarias (`Vitest` + `wxt/testing`) pasando al 100%.
