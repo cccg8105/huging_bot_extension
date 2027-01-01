@@ -33,5 +33,6 @@
 <!-- SYNC:BACKLOG_TABLE:START -->
 | ID Requerimiento | Titulo | Version | Impacto | Prioridad | Estado | Ref. Funcional | Ref. Tecnica |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [`REQ-DESK-AUTOMATION-002`](./items/REQ-DESK-AUTOMATION-002.md) | Motor de Ejecucion DOM y Prueba en Vivo | `v0.2.0` | `MINOR` | `P1` | Completado | `docs/functional/user-flows/UF-AUTOMATION-002-live-dry-run.md`, `docs/functional/use-cases/UC-AUTOMATION-002-execute-workflow.md` | `docs/design/tokens-and-themes.md`, `docs/technical/modular-architecture.md`, `docs/technical/local-persistence.md`, `docs/technical/runner-and-automation-architecture.md` |
 | [`REQ-DESK-RUNNER-001`](./items/REQ-DESK-RUNNER-001.md) | Runner CLI para ejecucion desatendida sync/async con webhooks | `v0.3.0` | `MINOR` | `P1` | Pendiente | `docs/functional/use-cases/UC-RUNNER-001-cli-execution.md` | `docs/technical/runner-and-automation-architecture.md`, `docs/technical/local-persistence.md` |
 <!-- SYNC:BACKLOG_TABLE:END -->

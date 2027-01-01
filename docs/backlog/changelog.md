@@ -153,3 +153,49 @@
 - [x] Cada campo de entrada permite alternar entre valor fijo y parametro de comando (`paramKey` + `defaultValue` opcional).
 - [x] Persistencia en `wxt/storage` (`local:workflows:v1`) y exportacion/importacion JSON validada por esquema (`schemaVersion: 1`).
 - [x] Pruebas unitarias (`Vitest` + `wxt/testing`) pasando al 100%.
+
+---
+
+## Release v0.3.0 (Actualizado: 2027-01-01)
+
+### [REQ-DESK-CORE-002] Remediacion de 19 alertas Dependabot (tinypool, shell-quote, adm-zip, domutils, vitest)
+- **Fecha de Resolución:** `2027-01-01`
+- **Prioridad:** P1
+- **Tipo:** Hotfix / Fix (PATCH - Fast-Track + escalado MAJOR para vitest 4.x)
+- **Alcance (Scope):** `packaging-infra`
+- **Versión Objetivo:** `v0.3.0`
+- **Flujos UX (`UF-*`):** `N/A (PATCH / Fast-Track)`
+- **Casos de Uso (`UC-*`):** `N/A (PATCH / Fast-Track)`
+- **Referencias Técnicas:** `docs/technical/tech-stack.md`, `docs/technical/modular-architecture.md`
+- **Módulos Afectados:** `core`
+- **Tokens Consumidos:** `N/A`
+
+#### Diagnostico Dependabot (`gh api repos/cccg8105/huging_bot_extension/dependabot/alerts?state=open`)
+- **Criticas (3):**
+  - `tinypool` (`<= 2.1.0` / `< 2.1.2` -> `2.1.2`, Prototype Pollution / RCE; alertas #17, #18).
+  - `shell-quote` (`>= 1.1.0, <= 1.8.3` -> `1.8.4` / `1.9.0`, escape de saltos de linea en `.op`; alerta #4).
+- **Altas (6):**
+  - `domutils` (`<= 4.0.2` -> `4.1.0`, CPU excesivo en `removeSubsets()`; alerta #25).
+  - `adm-zip` (`< 0.6.1` -> `0.6.1`, SUID/SGID, DoS por asignacion de memoria; alertas #6, #11, #12).
+  - `shell-quote` (`<= 1.8.4` -> `1.9.0`, ReDoS en `parse()`; alerta #7).
+  - `tmp` (`< 0.2.6` -> `0.2.6`, Path Traversal en prefix/postfix; alerta #3).
+- **Medias / Bajas (10):**
+  - `vitest` y `@vitest/mocker` (`< 4.1.12` -> `4.1.12`, Path Traversal / Code Injection; alertas #1, #8, #9, #19; PR abierto #4 `vitest 3.2.7 -> 4.1.11` es upgrade `MAJOR`).
+  - `adm-zip` (`<= 0.6.0` -> `0.6.1`, symlinks y entradas duplicadas; alertas #10, #16).
+  - `domutils` (`<= 4.0.2` -> `4.1.0`, tiempo cuadratico; alertas #21, #24).
+  - `uuid` (`< 11.1.1` -> `11.1.1`; alerta #2).
+  - `esbuild` (`< 0.28.1` -> `0.28.1`, lectura arbitraria en dev server Windows; alerta #5).
+
+#### Fronteras y Artefactos:
+- **Artefactos a Modificar / Crear:**
+  - `package.json` [MODIFY]
+  - `pnpm-workspace.yaml` [NEW]
+  - `pnpm-lock.yaml` [MODIFY]
+  - `vitest.config.ts` [MODIFY]
+- **Restricciones:**
+  - Aplicar `pnpm.overrides` para parches transitivos compatibles (`tinypool`, `shell-quote`, `adm-zip`, `domutils`, `tmp`, `uuid`, `esbuild`) y evaluar via `/plan` el upgrade `MAJOR` de `vitest` (`3.2.7 -> >= 4.1.12`) con `wxt/testing`.
+
+#### Criterios de Aceptación:
+- [x] Aplicar parches compatibles (`pnpm.overrides` / `pnpm update`) sin romper `wxt build` ni `vitest run`.
+- [x] Evaluar y resolver el upgrade de `vitest` (`>= 4.1.12`) o mitigacion equivalente para cerrar alertas de `@vitest/mocker` / `tinypool`.
+- [x] Verificar `pnpm audit`, `pnpm test` (`15/15`), `pnpm run build` y `dspec check --security` con `0` alertas criticas/altas abiertas.

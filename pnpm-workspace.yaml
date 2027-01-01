@@ -1,0 +1,9 @@
+overrides:
+  adm-zip: ">=0.6.1"
+  domutils: ">=4.1.0"
+  parse5: ">=8.1.1"
+  shell-quote: ">=1.9.0"
+  tmp: ">=0.2.6"
+  uuid: ">=11.1.1"
+  esbuild: ">=0.28.1"
+  tinypool: ">=2.1.2"
