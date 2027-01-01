@@ -28,9 +28,9 @@
   - Respetar fronteras del monolito modular (`UF-AUTOMATION-002` y `automation.html` consumen `AutomationFacade`), desconectar `MutationObserver` al cancelar o expirar `timeoutMs`.
 
 #### Criterios de Aceptación:
-- [ ] Vista Lista `Mis procesos` en el SidePanel con acciones directas (`Ejecutar`, `Editar`, `Exportar JSON`, `Eliminar`) y vista separada de Editor con boton `Volver`.
-- [ ] Panel previo de parametros (`paramKey` precargando `defaultValue`) y confirmacion de navegacion a `startUrl` vs pestana actual antes de iniciar.
-- [ ] El motor resuelve `paramKey` (con error tipado si falta en `runner-cli` o fallback a `defaultValue` en `dry-run`).
-- [ ] Espera reactiva con `MutationObserver` hasta `timeoutMs` y despacho de eventos SPA (`focus`, `input`, `change`, `blur`) en `fill`/`select`.
-- [ ] Progreso en tiempo real por paso en el SidePanel con boton `Detener`.
-- [ ] Pruebas unitarias (`Vitest` + `wxt/testing`) pasando al 100%.
+- [x] Vista Lista `Mis procesos` en el SidePanel con acciones directas (`Ejecutar`, `Editar`, `Exportar JSON`, `Eliminar`) y vista separada de Editor con boton `Volver`.
+- [x] Panel previo de parametros (`paramKey` precargando `defaultValue`) y confirmacion de navegacion a `startUrl` vs pestana actual antes de iniciar.
+- [x] El motor resuelve `paramKey` (con error tipado si falta en `runner-cli` o fallback a `defaultValue` en `dry-run`).
+- [x] Espera reactiva con `MutationObserver` hasta `timeoutMs` y despacho de eventos SPA (`focus`, `input`, `change`, `blur`) en `fill`/`select`.
+- [x] Progreso en tiempo real por paso en el SidePanel con boton `Detener`.
+- [x] Pruebas unitarias (`Vitest` + `wxt/testing`) pasando al 100%.

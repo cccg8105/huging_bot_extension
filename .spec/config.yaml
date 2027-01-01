@@ -23,8 +23,8 @@ ecosystem:
 
 # Estrategia de versionamiento del proyecto consumidor: semver | calver | sequential
 versioning_scheme: "semver"
-current_version: "0.1.0"
-current_milestone: "v0.2.0"
+current_version: "0.2.0"
+current_milestone: "v0.3.0"
 
 # Archivo manifiesto del codigo donde se sincroniza la version de la app
 version_file:
@@ -36,6 +36,7 @@ version_file:
 modules:
   - core
   - automation
+  - runner
 
 harnesses:
   - antigravity

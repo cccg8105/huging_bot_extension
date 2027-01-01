@@ -11,8 +11,8 @@
 
 ## Estado Operativo del Proyecto
 
-- **Version Actual:** `v0.1.0`
-- **Milestone Activo:** `v0.2.0`
+- **Version Actual:** `v0.2.0`
+- **Milestone Activo:** `v0.3.0`
 - **Esquema de Versionamiento Activo:** `SemVer 2.0.0` (ver [`versioning-strategy.md`](./versioning-strategy.md))
 
 ---
@@ -28,13 +28,10 @@
 
 ---
 
-## Resumen del Milestone Activo (`v0.2.0`)
+## Resumen del Milestone Activo (`v0.3.0`)
 
 <!-- SYNC:BACKLOG_TABLE:START -->
 | ID Requerimiento | Titulo | Version | Impacto | Prioridad | Estado | Ref. Funcional | Ref. Tecnica |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| [`REQ-DESK-AUTOMATION-001`](./items/REQ-DESK-AUTOMATION-001.md) | Editor de Flujos de Automatizacion y Element Picker | `v0.2.0` | `MINOR` | `P1` | Pendiente | `docs/functional/user-flows/UF-AUTOMATION-001-workflow-editor-picker.md`, `docs/functional/use-cases/UC-AUTOMATION-001-manage-workflows.md` | `docs/design/tokens-and-themes.md`, `docs/technical/modular-architecture.md`, `docs/technical/local-persistence.md`, `docs/technical/runner-and-automation-architecture.md` |
-| [`REQ-DESK-AUTOMATION-002`](./items/REQ-DESK-AUTOMATION-002.md) | Motor de Ejecucion DOM y Prueba en Vivo | `v0.2.0` | `MINOR` | `P1` | Pendiente | `docs/functional/user-flows/UF-AUTOMATION-002-live-dry-run.md`, `docs/functional/use-cases/UC-AUTOMATION-002-execute-workflow.md` | `docs/design/tokens-and-themes.md`, `docs/technical/modular-architecture.md`, `docs/technical/local-persistence.md`, `docs/technical/runner-and-automation-architecture.md` |
-| [`REQ-DESK-AUTOMATION-003`](./items/REQ-DESK-AUTOMATION-003.md) | Corregir permiso tabs y deteccion de pestana activa en SidePanel | `v0.2.0` | `PATCH` | `P1` | Completado | `N/A` | `docs/design/tokens-and-themes.md`, `docs/technical/modular-architecture.md` |
-| [`REQ-DESK-CORE-001`](./items/REQ-DESK-CORE-001.md) | Migrar harness Antigravity de .gemini a .agents | `v0.2.0` | `PATCH` | `P2` | Completado | `N/A` | `docs/design/tokens-and-themes.md`, `docs/technical/modular-architecture.md` |
+| [`REQ-DESK-RUNNER-001`](./items/REQ-DESK-RUNNER-001.md) | Runner CLI para ejecucion desatendida sync/async con webhooks | `v0.3.0` | `MINOR` | `P1` | Pendiente | `docs/functional/use-cases/UC-RUNNER-001-cli-execution.md` | `docs/technical/runner-and-automation-architecture.md`, `docs/technical/local-persistence.md` |
 <!-- SYNC:BACKLOG_TABLE:END -->

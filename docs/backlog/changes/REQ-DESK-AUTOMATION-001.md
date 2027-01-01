@@ -2,7 +2,7 @@
 id: CHG-REQ-DESK-AUTOMATION-001
 requirement: REQ-DESK-AUTOMATION-001
 impact_type: "MINOR"
-status: Borrador
+status: Completado
 date: 2027-01-01
 ---
 
