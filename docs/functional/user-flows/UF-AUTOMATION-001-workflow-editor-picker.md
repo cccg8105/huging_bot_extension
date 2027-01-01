@@ -22,7 +22,7 @@ window_geometry:
 - **Modulo:** `automation`
 - **Actor Principal:** `Operador Local`
 - **Ventana / Vista Destino:** `SidePanel` (`src/entrypoints/sidepanel/`, `min_width_px: 360`, `min_height_px: 540`, `resizable: true`)
-- **Disparador de Entrada:** Boton `Nuevo flujo` o seleccion de un flujo existente en la lista del SidePanel.
+- **Disparador de Entrada:** Vista Lista `Mis procesos` en el SidePanel con botones `Nuevo proceso`, `Importar JSON` y acciones por proceso (`Ejecutar`, `Editar`, `Exportar JSON`, `Eliminar`).
 - **Atajo Multiplataforma:** `Ctrl+S / Cmd+S` para guardar; `Escape` para cancelar el Element Picker activo.
 - **Caso de Uso Delegado:** `UC-AUTOMATION-001`
 - **Precondiciones de Interfaz:**
@@ -113,6 +113,7 @@ inv GuardUnsavedChangesOnClose:
 
 | Version | Fecha | Requerimiento | Resumen del Cambio |
 | :--- | :--- | :--- | :--- |
+| `v0.2.0` | 2027-01-01 | `REQ-DESK-AUTOMATION-002` | Separacion de Vista Lista (`Mis procesos` con Ejecutar/Editar/Exportar/Eliminar) y Vista Editor (`Volver`). |
 | `v0.2.0` | 2027-01-01 | `REQ-DESK-AUTOMATION-001` | Especificacion completa del editor en SidePanel y Element Picker. |
 
 > *Nota: Esta tabla mantiene una ventana deslizante de los ultimos 3 cambios. Para el historial completo, consultar [`docs/backlog/changelog.md`](../../backlog/changelog.md).*

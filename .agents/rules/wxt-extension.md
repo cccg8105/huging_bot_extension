@@ -22,3 +22,7 @@ Estas reglas complementan a `.agents/rules/desktop-spec.md` y prevalecen en los 
 - **Persistencia local:** Usa `wxt/utils/storage` (`storage.defineItem` sobre `chrome.storage.local` / `sync` / `session`) o `IndexedDB` en lugar de SQLite/WAL.
 - **Seguridad y permisos:** Aplica principio de minimo privilegio en `permissions` y `host_permissions` dentro de `wxt.config.ts`. Nunca guardes tokens o secretos en `localStorage` ni en el codigo; usa `chrome.storage.session` o `chrome.identity` cuando aplique.
 - **Empaquetado y release:** Usa `wxt build` y `wxt zip` (salida en `.output/`) para distribucion en Chrome Web Store, en lugar de instaladores nativos de escritorio.
+
+## 4. Convencion de Backlog (`--per-file` + `pending.md` como indice de milestone)
+- **Creacion de requerimientos:** Usa siempre `dspec req:new ... --per-file` para generar cada requerimiento como archivo independiente en `docs/backlog/items/REQ-DESK-*.md`.
+- **Actualizacion de `docs/backlog/pending.md`:** Cada vez que se cree o resuelva un `REQ-DESK-*`, actualiza la tabla de referencias en `docs/backlog/pending.md` bajo `## Milestone vX.Y.Z` (version objetivo + enlace `./items/REQ-DESK-*.md`), sin duplicar bloques `### [REQ-DESK-*]`.

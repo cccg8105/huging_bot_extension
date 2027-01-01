@@ -59,6 +59,50 @@ export type PickerMessage =
   | { type: "ELEMENT_PICKED"; selectors: SelectorCandidate[]; tagName: string }
   | { type: "ELEMENT_PICKER_CANCELLED" };
 
+export type ExecutionSource = "dry-run" | "runner-cli";
+
+export type StepProgressStatus = "pending" | "running" | "completed" | "error";
+
+export interface StepProgressEvent {
+  stepIndex: number;
+  stepId: string;
+  status: StepProgressStatus;
+  message?: string;
+}
+
+export interface ExecuteWorkflowInputDTO {
+  workflow: WorkflowDefinition;
+  params: Record<string, string>;
+  source: ExecutionSource;
+  tabId?: number;
+}
+
+export interface ExecutionErrorDTO {
+  code: string;
+  message: string;
+  stepIndex?: number;
+}
+
+export interface ExecutionResultDTO {
+  status: "completed" | "failed" | "timeout" | "validation_error" | "cancelled";
+  stepsCompleted: number;
+  totalSteps: number;
+  failedStepIndex: number | null;
+  error: ExecutionErrorDTO | null;
+}
+
+export interface DomStepMessage {
+  type: "EXECUTE_DOM_STEP";
+  step: WorkflowStep;
+  resolvedValue?: string;
+}
+
+export interface DomStepResponse {
+  ok: boolean;
+  code?: string;
+  message?: string;
+}
+
 export class DomainValidationError extends Error {
   readonly code = "EX-01";
   readonly field?: string;
@@ -67,6 +111,26 @@ export class DomainValidationError extends Error {
     super(message);
     this.name = "DomainValidationError";
     this.field = field;
+  }
+}
+
+export class MissingParamValidationError extends Error {
+  readonly code = "EX-01";
+  readonly paramKey: string;
+
+  constructor(paramKey: string) {
+    super(`Falta el parametro requerido "${paramKey}".`);
+    this.name = "MissingParamValidationError";
+    this.paramKey = paramKey;
+  }
+}
+
+export class StepTimeoutError extends Error {
+  readonly code = "EX-02";
+
+  constructor(message: string) {
+    super(message);
+    this.name = "StepTimeoutError";
   }
 }
 

@@ -1,5 +1,10 @@
+import { executeDomStep } from "../modules/automation/dom-executor";
 import { generateSelectorCascade } from "../modules/automation/selector-builder";
-import type { PickerMessage } from "../modules/automation/workflow.types";
+import type {
+  DomStepMessage,
+  DomStepResponse,
+  PickerMessage,
+} from "../modules/automation/workflow.types";
 
 export default defineContentScript({
   matches: ["<all_urls>"],
@@ -124,12 +129,30 @@ export default defineContentScript({
       window.addEventListener("keydown", onKeyDown, true);
     }
 
-    browser.runtime.onMessage.addListener((message: PickerMessage) => {
-      if (message?.type === "START_ELEMENT_PICKER") {
-        startPicker();
-      } else if (message?.type === "STOP_ELEMENT_PICKER") {
-        stopPicker(false);
-      }
-    });
+    browser.runtime.onMessage.addListener(
+      (message: PickerMessage | DomStepMessage, _sender, sendResponse) => {
+        if (message?.type === "START_ELEMENT_PICKER") {
+          startPicker();
+        } else if (message?.type === "STOP_ELEMENT_PICKER") {
+          stopPicker(false);
+        } else if (message?.type === "EXECUTE_DOM_STEP") {
+          executeDomStep(message.step, message.resolvedValue, undefined, document)
+            .then(() => {
+              const okRes: DomStepResponse = { ok: true };
+              sendResponse(okRes);
+            })
+            .catch((error: unknown) => {
+              const errRes: DomStepResponse = {
+                ok: false,
+                code: (error as { code?: string })?.code ?? "EXEC_ERROR",
+                message: error instanceof Error ? error.message : String(error),
+              };
+              sendResponse(errRes);
+            });
+          return true;
+        }
+        return false;
+      },
+    );
   },
 });

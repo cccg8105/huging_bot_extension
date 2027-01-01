@@ -175,3 +175,30 @@ body {
   flex-direction: column;
   gap: 6px;
 }
+
+.sp-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.sp-badge-pending {
+  color: var(--text-muted);
+}
+
+.sp-badge-running {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.sp-badge-completed {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.sp-badge-error {
+  border-color: var(--danger);
+  color: var(--danger);
+}
