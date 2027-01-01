@@ -5,7 +5,7 @@ description: "Adaptacion de desktop-spec para extension de Chrome con WXT (Manif
 
 # Reglas de Adaptacion — WXT (Chrome Extension MV3)
 
-Estas reglas complementan a `.gemini/rules/desktop-spec.md` y prevalecen en los aspectos propios de **WXT (Web Extension Tools)** sobre las convenciones genericas del perfil `electron` en `.spec/config.yaml`.
+Estas reglas complementan a `.agents/rules/desktop-spec.md` y prevalecen en los aspectos propios de **WXT (Web Extension Tools)** sobre las convenciones genericas del perfil `electron` en `.spec/config.yaml`.
 
 ## 1. Stack Real y Estructura (`srcDir: "src"`)
 - **Framework:** WXT (`wxt.config.ts` con `srcDir: "src"`), Manifest V3, Vite y TypeScript.

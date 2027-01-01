@@ -293,8 +293,15 @@ export function useWorkflowEditor() {
       setErrorMessage(null);
 
       try {
-        const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
-        if (!tab?.id || !tab.url || tab.url.startsWith("chrome://")) {
+        const [tab] = await browser.tabs.query({ active: true, lastFocusedWindow: true });
+        const restrictedPrefixes = [
+          "chrome://",
+          "edge://",
+          "about:",
+          "chrome-extension://",
+          "devtools://",
+        ];
+        if (!tab?.id || (tab.url && restrictedPrefixes.some((p) => tab.url!.startsWith(p)))) {
           setPickingStepId(null);
           setErrorMessage("Abre una pestana http:// o https:// para usar el Element Picker.");
           setUiState("DirtyError");
