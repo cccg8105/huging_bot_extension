@@ -1,0 +1,50 @@
+# ==============================================================================
+# desktop-spec v1.2.0 - Configuracion del Proyecto (Monolito Modular Nativo)
+# ==============================================================================
+
+framework: desktop-spec
+version: "1.2.0"
+project_name: "huging_bot_extension"
+
+# Perfil de ecosistema desktop nativo detectado o seleccionado en init
+ecosystem:
+  name: "electron" # wpf | winui3 | avalonia | maui-desktop | pyside6 | pyqt6 | flet | compose-desktop | javafx | rust-native | qt-cpp | tauri | electron | wails | flutter-desktop | swift-macos
+  family: "hybrid-web" # dotnet | python | jvm | rust-cpp | hybrid-web | flutter | apple
+  ui_toolkit: "WXT (Manifest V3 / Vite / TypeScript)"
+  language: "TypeScript / Node.js"
+  embedded_db: "wxt/storage (chrome.storage / IndexedDB)"
+  unit_test_runner: "Vitest (wxt/testing)"
+  ui_test_runner: "Vitest (wxt/testing)"
+  manifest_file: "package.json"
+  src_dir: "src"
+  ui_dir: "src/entrypoints"
+  modules_dir: "src/modules"
+  test_pattern: "tests/{slug}.spec.ts"
+
+# Estrategia de versionamiento del proyecto consumidor: semver | calver | sequential
+versioning_scheme: "semver"
+current_version: "0.1.0"
+current_milestone: "v0.2.0"
+
+# Archivo manifiesto del codigo donde se sincroniza la version de la app
+version_file:
+  path: "package.json"
+  format: "json" # xml | toml | gradle | cfg | cmake | plain | json | yaml | regex
+  field: "version"
+
+# Modulos de dominio del monolito modular
+modules:
+  - core
+  - automation
+
+harnesses:
+  - antigravity
+
+# Rutas estandar del framework
+paths:
+  user_flows_docs: "docs/functional/user-flows"
+  use_cases_docs: "docs/functional/use-cases"
+  design_docs: "docs/design"
+  technical_docs: "docs/technical"
+  backlog: "docs/backlog"
+  templates: ".spec/templates"
